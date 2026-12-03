@@ -21,7 +21,7 @@ export const MOBILE_NEST_SECTIONS = [
 // design system areas are blank in these pictures and drawn live on top.
 const CUTS = [
   0, 890, 1172, 1313, 1724, 1851, 2511, 2651, 3009, 3078, 3310, 3379, 3586, 3693, 4095, 4212, 4889, 4987, 5803, 5914,
-  6686, 7453, 8216, 8287, 8572, 8679, 8968, 9102, 10719, 11193, MOBILE_NEST_FOOTER_TOP - 20,
+  6686, 7453, 8216, 8287, 8572, 8679, 8968, 9102, 10719, 11215, MOBILE_NEST_FOOTER_TOP - 20,
 ];
 // The first block is the hero, drawn on its own (see MOBILE_NEST_HERO).
 export const MOBILE_NEST_BLOCKS = CUTS.slice(0, -1)
