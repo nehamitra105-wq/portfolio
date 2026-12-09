@@ -4,9 +4,11 @@ import { MICRO_SCALE } from "../../site/nestLayout";
 // "micro interactions" (896 x 619): the three prototype recordings, each in its
 // card. The grid is drawn at the Figma's size and scaled up to the 1044-wide
 // content column. Each video loops on its own as soon as it ends.
-// The room-pref and drag clips are exported from the Figma timeline at 2x, like
-// the slider. Their rounded corners come out black, so they are drawn 1px
-// bigger all round (`bleed`) and the card's rounding clips the corners away.
+// The room-pref and drag clips are exported at 2x, like the slider, from the
+// desktop frames that own their Figma timelines ("room pref delete" 1683:4639,
+// "drag to see preferences" 1686:5433); the scaled mobile copies export the
+// arm's motion wrongly. Corners can come out black, so they are drawn 1px
+// bigger all round (`bleed`) and the card's rounding clips them away.
 const VIDEOS = [
   { name: "temp-slider", left: 0, top: 0, width: 510, height: 242, radius: 20, bleed: 0 },
   { name: "room-pref-delete", left: 0, top: 282, width: 510, height: 337, radius: 20, bleed: 1 },
