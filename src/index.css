@@ -90,6 +90,9 @@ html {
 
 body {
   margin: 0;
+  /* Thin, grayscale-smoothed text, as Figma draws it. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .nm {
@@ -98,10 +101,6 @@ body {
 
 .nm-italic {
   font-family: 'Neue Montreal:Italic', Arial, sans-serif;
-}
-
-.nm-medium {
-  font-family: 'Neue Montreal:Medium', Arial, sans-serif;
 }
 
 /* The site draws its own cursor (see CustomCursor) on mouse/trackpad devices. */

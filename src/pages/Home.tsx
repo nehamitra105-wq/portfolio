@@ -81,7 +81,8 @@ const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 
 function ShelfDescription({ study, style }: { study: CaseStudy; style: CSSProperties }) {
   return (
     <div className="absolute flex w-[467px] flex-col items-start gap-[14px]" style={style}>
-      <p className="nm h-[26px] type-subtitle text-black">{study.description}</p>
+      {/* Figma's caption layer keeps −2% spacing so it fits the case on one line. */}
+      <p className="nm w-full type-subtitle tracking-[-0.02em] whitespace-nowrap text-black">{study.description}</p>
       <div className="flex items-center gap-[20px]">
         {study.shelfTags.map((tag) => (
           <div className="flex items-center justify-center rounded-[40px] border border-solid border-black px-[12px] py-[6px]" key={tag}>

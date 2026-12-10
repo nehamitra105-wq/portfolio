@@ -48,7 +48,7 @@ export function Card({ quote, name, role }: (typeof REFERRALS)[number]) {
     <div className="relative flex h-[368px] w-[307px] shrink-0 flex-col items-start justify-between border border-solid border-black bg-white p-[20px]">
       <p className="nm w-[267px] type-body text-black">{quote}</p>
       <div className="flex w-[267px] flex-col items-start leading-[1.32] text-black">
-        <p className="nm-medium h-[26px] w-full type-subtitle">{name}</p>
+        <p className="nm h-[26px] w-full type-subtitle">{name}</p>
         <p className="nm h-[48px] w-full type-body whitespace-pre-wrap">{role}</p>
       </div>
       <div className="absolute top-[253px] left-[-1px] h-0 w-[307px]">

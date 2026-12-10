@@ -103,7 +103,7 @@ function Line({ left, top }: { left: number; top: number }) {
   );
 }
 
-const rowText = "nm-medium shrink-0 whitespace-pre";
+const rowText = "nm shrink-0 whitespace-pre";
 const lines = "flex w-[799px] shrink-0 flex-col items-start type-subtitle text-black";
 // Each section's title sits a little high and its line a little low, so the
 // tops of the title, the line and the first row's text all line up.
@@ -240,7 +240,7 @@ function SchoolRow({ school, degree, dates }: { school: string; degree: string; 
   return (
     <div className="flex w-full items-start justify-between">
       <div className="flex w-[338px] shrink-0 flex-col items-start gap-[10px]">
-        <p className="nm-medium h-[26px] w-full whitespace-pre">{school}</p>
+        <p className="nm h-[26px] w-full whitespace-pre">{school}</p>
         <p className="nm h-[26px] w-full whitespace-pre">{`/   ${degree}`}</p>
       </div>
       <p className="nm h-[42px] w-[231px] shrink-0">{dates}</p>

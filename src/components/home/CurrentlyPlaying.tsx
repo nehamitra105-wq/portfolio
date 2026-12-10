@@ -116,7 +116,7 @@ export default function CurrentlyPlaying({ className = "absolute top-[614px] lef
       </div>
       <div className="flex w-[217px] shrink-0 flex-col items-center gap-[15px]">
         <div aria-live="polite" className="flex w-full flex-col items-start gap-[4px] text-center type-body text-black">
-          <Marquee className="nm-medium h-[21px] w-full" text={track.song} />
+          <Marquee className="nm h-[21px] w-full" text={track.song} />
           <Marquee className="nm h-[21px] w-full" text={track.artist} />
         </div>
         <div className="flex items-center gap-[31.852px] select-none">

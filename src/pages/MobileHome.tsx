@@ -407,7 +407,7 @@ const sectionTitle = "nm absolute top-0 left-0 type-section text-black";
 function Row({ top, org, lines, dates }: { top: number; org: string; lines: [number, string][]; dates: string }) {
   return (
     <div className="absolute left-0 w-[354px] text-black" style={{ top }}>
-      <p className="nm-medium absolute top-0 left-0 type-subtitle whitespace-nowrap">{org}</p>
+      <p className="nm absolute top-0 left-0 type-subtitle whitespace-nowrap">{org}</p>
       {lines.map(([lineTop, text]) => (
         <p className="nm absolute left-0 type-body whitespace-pre" key={text} style={{ top: lineTop }}>
           {`/   ${text}`}

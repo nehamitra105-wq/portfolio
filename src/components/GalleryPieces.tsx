@@ -181,7 +181,7 @@ export default function GalleryPieces() {
           key={`${top}-${left}`}
           style={{ left, top, width }}
         >
-          <p className="font-['Neue_Montreal:Medium',Arial,sans-serif]">{title}</p>
+          <p className="nm">{title}</p>
           <p className="text-right font-['Neue_Montreal:Regular',Arial,sans-serif]">{medium}</p>
         </GalleryFrame>
       ))}

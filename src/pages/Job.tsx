@@ -106,7 +106,7 @@ export default function Job() {
                 {job.meta.map(([label, value]) => (
                   <div className="flex w-full items-center gap-[15px]" key={label}>
                     <p className="nm h-[19px] w-[99px] shrink-0 opacity-50">{label}</p>
-                    <p className="nm-medium h-[19px] min-w-px flex-1">{value}</p>
+                    <p className="nm h-[19px] min-w-px flex-1">{value}</p>
                   </div>
                 ))}
               </div>
