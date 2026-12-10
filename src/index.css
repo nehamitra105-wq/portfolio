@@ -9,7 +9,7 @@
 }
 @utility type-section {
   font-size: 28px;
-  line-height: normal;
+  line-height: 1.32;
   letter-spacing: -0.02em;
 }
 @utility type-label {
