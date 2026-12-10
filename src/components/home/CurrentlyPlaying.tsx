@@ -115,7 +115,7 @@ export default function CurrentlyPlaying({ className = "absolute top-[614px] lef
         <div className="pointer-events-none absolute top-1/2 left-1/2 size-[39px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[2px] border-solid border-black" />
       </div>
       <div className="flex w-[217px] shrink-0 flex-col items-center gap-[15px]">
-        <div aria-live="polite" className="flex w-full flex-col items-start gap-[4px] text-center text-[16px] leading-[1.32] tracking-[-0.32px] text-black">
+        <div aria-live="polite" className="flex w-full flex-col items-start gap-[4px] text-center type-body text-black">
           <Marquee className="nm-medium h-[21px] w-full" text={track.song} />
           <Marquee className="nm h-[21px] w-full" text={track.artist} />
         </div>
@@ -145,7 +145,7 @@ export default function CurrentlyPlaying({ className = "absolute top-[614px] lef
             <img alt="" className="block size-[26.796px] max-w-none" draggable={false} src={`${A}/skip.svg`} />
           </button>
         </div>
-        <p className="nm h-[21px] w-[217px] text-center text-[12px] leading-[1.32] tracking-[-0.24px] text-black">{`it’s ${track.color}!`}</p>
+        <p className="nm h-[21px] w-[217px] text-center type-caption text-black">{`it’s ${track.color}!`}</p>
       </div>
     </div>
   );

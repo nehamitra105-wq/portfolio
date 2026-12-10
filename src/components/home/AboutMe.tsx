@@ -49,11 +49,11 @@ export default function AboutMe({ style }: { style: React.CSSProperties }) {
       <Rotated box={[626, 295, 212.509, 212.005]} crop="top-[-59.49%] left-[-25.03%] h-[270.22%] w-[353.23%]" radius={150.56} rotate={38.58} size={[152.629, 149.444]} src={`${A}/img-9049.jpg`} />
       <Rotated box={[1217, -99, 747.374, 772.321]} crop="top-[-20.07%] left-0 h-[120.07%] w-[111.97%]" radius={305.492} rotate={-129.7} size={[635.058, 444.145]} src={`${A}/img-9290.jpg`} />
       <Reveal className="absolute inset-0">
-        <p className="nm absolute top-[328px] left-[857px] text-[32px] leading-[1.32] tracking-[-0.64px] whitespace-nowrap text-black">
+        <p className="nm absolute top-[328px] left-[857px] type-section whitespace-nowrap text-black">
           A little bit about me!
         </p>
 
-      <p className="nm absolute top-[390px] left-[857px] h-[168px] w-[579px] text-[16px] leading-[1.32] tracking-[-0.32px] whitespace-pre-wrap text-black">
+      <p className="nm absolute top-[390px] left-[857px] h-[168px] w-[579px] type-body whitespace-pre-wrap text-black">
         {`I’m an intentional, curious, and playful product designer with a background in graphic design. I’m a sucker for trying new ways to express the numerous ideas I have in my head, I ask a lot of questions and I love using motion graphics to bring things to life. I like to write books on the side, so there’s a huge storytelling element to a lot of my work. `}
         <br aria-hidden />
         <br aria-hidden />

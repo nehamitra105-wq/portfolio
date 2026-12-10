@@ -115,7 +115,7 @@ export default function CustomCursor() {
                 strokeWidth={1.25}
               />
             </svg>
-            <span className="nm text-[16px] leading-[1.32] tracking-[-0.32px]">Case study in progress!</span>
+            <span className="nm type-body">Case study in progress!</span>
           </span>
         )}
         {state === "email" && (

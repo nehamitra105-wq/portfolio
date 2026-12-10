@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { useNavigate } from "react-router-dom";
 import Disc from "../Disc";
 import type { CaseStudy } from "../../site/caseStudies";
-import { scaledSize } from "../../site/nestText";
 
 const asset = (name: string) => `/assets/nest/${name}`;
 // Figma's "slow" easing, as on the home shelf.
@@ -142,7 +141,7 @@ export function SpecBullets({ style }: { style: CSSProperties }) {
             src={asset(`specs/${bullet.icon}.svg`)}
             style={{ left: bullet.iconLeft ?? 0, top: bullet.iconTop, width: bullet.w, height: bullet.h }}
           />
-          <p className="nm leading-normal whitespace-nowrap text-black" style={{ fontSize: scaledSize(16), letterSpacing: (0.32 * scaledSize(16)) / 16 }}>
+          <p className="nm type-body whitespace-nowrap text-black">
             {bullet.text}
           </p>
         </div>
@@ -606,14 +605,14 @@ export function NextProject({ study, style }: { study: CaseStudy; style: CSSProp
       style={style}
       type="button"
     >
-      <p className="nm absolute top-0 left-0 w-[126px] text-[21px] leading-normal whitespace-nowrap text-black">
+      <p className="nm absolute top-0 left-0 w-[126px] type-label whitespace-nowrap text-black">
         <HoverItalic ease={ease}>Next Project</HoverItalic>
       </p>
       <span className="absolute top-[7.5px] left-[150px] h-px w-[88px] bg-black" />
-      <p className="nm absolute top-0 left-[262px] h-[30.8px] w-[560px] text-[21px] leading-normal text-black">
+      <p className="nm absolute top-0 left-[262px] h-[30.8px] w-[560px] type-label text-black">
         <HoverItalic ease={ease}>{study.brief.title}</HoverItalic>
       </p>
-      <p className="nm absolute top-[38.8px] left-[262px] w-[560px] text-[35px] leading-[1.32] tracking-[-0.7px] text-black">{study.brief.headline}</p>
+      <p className="nm absolute top-[38.8px] left-[262px] w-[560px] type-title text-black">{study.brief.headline}</p>
       <div className="absolute top-0 left-[982px] h-[287.9px] w-[323.6px]">
         <img alt="" className="absolute inset-0 block size-full max-w-none" draggable={false} src="/assets/home/shelf-case.png" />
         <Disc

@@ -187,7 +187,7 @@ export default function PageLoader() {
         {/* Shown when loading runs long, in the style of the home page's
             "Click to see case studies!" hint. */}
         <p
-          className="nm absolute left-1/2 w-max -translate-x-1/2 text-[16px] leading-[1.32] tracking-[-0.32px] text-black transition-all duration-300 ease-in-out"
+          className="nm absolute left-1/2 w-max -translate-x-1/2 type-body text-black transition-all duration-300 ease-in-out"
           style={{ top: slow ? 250 : 220, opacity: slow ? 1 : 0 }}
         >
           i promise it’s worth it

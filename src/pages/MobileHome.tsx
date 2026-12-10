@@ -130,11 +130,11 @@ function CdCase({
         className="absolute top-[227px] flex flex-col items-center gap-[10px] text-black"
         style={{ left: DISC.left + DISC.size / 2 - DESC_WIDTH / 2, width: DESC_WIDTH, opacity: rise / RISE }}
       >
-        <p className="nm w-full text-center text-[12px] leading-[1.32] tracking-[-0.24px]">{study.description}</p>
+        <p className="nm w-full text-center type-caption">{study.description}</p>
         <div className="flex items-center gap-[10px]">
           {study.shelfTags.map((tag) => (
             <span
-              className="nm flex h-[24px] items-center rounded-[24px] border-[0.4px] border-solid border-black px-[10px] text-[12px] leading-[1.32] tracking-[-0.24px] whitespace-nowrap"
+              className="nm flex h-[24px] items-center rounded-[24px] border-[0.4px] border-solid border-black px-[10px] type-caption whitespace-nowrap"
               key={tag}
             >
               {tag}
@@ -300,7 +300,7 @@ function CaseStack({ state, onGo, lift, openAt }: { state: number; onGo: (state:
           Both are centred on the same line. */}
       {active.caseStudyPath ? (
         <button
-          className="nm absolute flex h-[40px] w-[184.75px] items-center justify-center gap-[13px] rounded-[40px] bg-black text-[16px] leading-[1.32] tracking-[-0.32px] text-white antialiased"
+          className="nm absolute flex h-[40px] w-[184.75px] items-center justify-center gap-[13px] rounded-[40px] bg-black type-body text-white antialiased"
           onClick={() => active.caseStudyPath && navigate(active.caseStudyPath)}
           style={{ left: BUTTON_MIDDLE - 184.75 / 2, top: center.y + BUTTON_BELOW, opacity: fan, pointerEvents: fan > 0.9 ? "auto" : "none", zIndex: 101 }}
           type="button"
@@ -313,7 +313,7 @@ function CaseStack({ state, onGo, lift, openAt }: { state: number; onGo: (state:
       ) : (
         <div
           aria-label={`${active.brief.title}: case study in progress`}
-          className="nm absolute flex h-[40px] w-[150.15px] items-center gap-[10px] rounded-[40px] border-[0.4px] border-solid border-black bg-white pl-[24.375px] text-[16px] leading-[1.32] tracking-[-0.32px] whitespace-nowrap text-black antialiased"
+          className="nm absolute flex h-[40px] w-[150.15px] items-center gap-[10px] rounded-[40px] border-[0.4px] border-solid border-black bg-white pl-[24.375px] type-body whitespace-nowrap text-black antialiased"
           style={{ left: BUTTON_MIDDLE - 150.15 / 2, top: center.y + BUTTON_BELOW, opacity: fan, zIndex: 101 }}
         >
           In progress!
@@ -402,18 +402,18 @@ export function FadeUp({ children, delay = 0, onLoad = false }: { children: Reac
 
 // --- Sections ---------------------------------------------------------------
 
-const sectionTitle = "nm absolute top-0 left-0 text-[32px] leading-[1.32] tracking-[-0.64px] text-black";
+const sectionTitle = "nm absolute top-0 left-0 type-section text-black";
 
 function Row({ top, org, lines, dates }: { top: number; org: string; lines: [number, string][]; dates: string }) {
   return (
     <div className="absolute left-0 w-[354px] text-black" style={{ top }}>
-      <p className="nm-medium absolute top-0 left-0 text-[20px] leading-[1.32] tracking-[-0.4px] whitespace-nowrap">{org}</p>
+      <p className="nm-medium absolute top-0 left-0 type-subtitle whitespace-nowrap">{org}</p>
       {lines.map(([lineTop, text]) => (
-        <p className="nm absolute left-0 text-[16px] leading-[1.32] tracking-[-0.32px] whitespace-pre" key={text} style={{ top: lineTop }}>
+        <p className="nm absolute left-0 type-body whitespace-pre" key={text} style={{ top: lineTop }}>
           {`/   ${text}`}
         </p>
       ))}
-      <p className="nm absolute top-0 right-0 text-right text-[16px] leading-[26px] tracking-[-0.32px] whitespace-nowrap">{dates}</p>
+      <p className="nm absolute top-0 right-0 text-right type-body whitespace-nowrap">{dates}</p>
     </div>
   );
 }
@@ -504,8 +504,8 @@ function AboutMe() {
         </FadeUp>
       ))}
       <FadeUp>
-      <p className="nm absolute top-[4266px] left-[36px] w-[354px] text-[28px] leading-[1.32] tracking-[-0.56px] text-black">A little bit about me</p>
-      <p className="nm absolute top-[4325px] left-[36px] w-[330px] text-[16px] leading-[1.32] tracking-[-0.32px] whitespace-pre-wrap text-black">
+      <p className="nm absolute top-[4266px] left-[36px] w-[354px] type-section text-black">A little bit about me</p>
+      <p className="nm absolute top-[4325px] left-[36px] w-[330px] type-body whitespace-pre-wrap text-black">
         {`I’m an intentional, curious, and playful product designer with a background in graphic design. I’m a sucker for trying new ways to express the numerous ideas I have in my head, I ask a lot of questions and I love using motion graphics to bring things to life. I like to write books on the side, so there’s a huge storytelling element to a lot of my work. `}
         <br aria-hidden />
         <br aria-hidden />
@@ -529,8 +529,8 @@ const LOOP_WIDTH = REFERRALS.length * CARD_STEP;
 function Referrals() {
   return (
     <section className="absolute top-[5068px] left-0 h-[467px] w-[402px]">
-      <p className="nm absolute top-0 left-[24px] text-[32px] leading-[1.32] tracking-[-0.64px] whitespace-nowrap text-black">Don’t take my word for it!</p>
-      <p className="nm absolute top-[42px] left-[24px] text-[16px] leading-[1.32] tracking-[-0.32px] whitespace-nowrap text-black">(See what others have to say)</p>
+      <p className="nm absolute top-0 left-[24px] type-section whitespace-nowrap text-black">Don’t take my word for it!</p>
+      <p className="nm absolute top-[42px] left-[24px] type-body whitespace-nowrap text-black">(See what others have to say)</p>
       <div className="absolute top-[99px] left-0 h-[368px] w-[402px] overflow-clip">
         <div className="absolute top-0 left-0 flex gap-[32px]" style={{ animation: "mobile-referrals-crawl 70s linear infinite" }}>
           {[...REFERRALS, ...REFERRALS].map((referral, index) => (
@@ -555,7 +555,7 @@ function Pill({ href, top, children }: { href: string; top: number; children: Re
   const external = href.startsWith("http");
   return (
     <a
-      className="nm absolute left-[134px] flex h-[44px] w-[134px] items-center justify-center gap-[10px] rounded-[40px] border border-solid border-black text-[16px] leading-[1.32] tracking-[-0.32px] text-black"
+      className="nm absolute left-[134px] flex h-[44px] w-[134px] items-center justify-center gap-[10px] rounded-[40px] border border-solid border-black type-body text-black"
       href={href}
       rel={external ? "noreferrer" : undefined}
       style={{ top }}
@@ -580,7 +580,7 @@ export function Footer({
   onAbout?: () => void;
   top?: number;
 }) {
-  const link = "nm absolute left-[134px] h-[44px] w-[134px] text-center text-[16px] leading-[44px] tracking-[-0.32px] text-black";
+  const link = "nm absolute left-[134px] h-[44px] w-[134px] text-center type-body text-black";
   return (
     <footer className="absolute left-0 h-[518px] w-[402px]" id="contact" style={{ top }}>
       <button className={link} onClick={onHome} style={{ top: 0 }} type="button">
@@ -858,7 +858,7 @@ export default function MobileHome() {
             <img alt="" className="block size-full max-w-none" src="/assets/shared/logo.svg" />
           </div>
         </button>
-        <nav className="nm absolute top-[32px] right-[24px] flex h-[16px] items-center gap-[10px] text-[12px] leading-[1.32] tracking-[-0.24px] whitespace-nowrap text-black">
+        <nav className="nm absolute top-[32px] right-[24px] flex h-[16px] items-center gap-[10px] type-caption whitespace-nowrap text-black">
           <button onClick={toWork} type="button">
             Work /
           </button>
@@ -878,7 +878,7 @@ export default function MobileHome() {
             <img alt="i'm neha!" className="block size-full max-w-none" src="/assets/home/title-big.svg" />
           </div>
         </div>
-        <p style={{ top: 275.56 - lift.title }} className="nm absolute left-[38px] w-[326px] text-center text-[16px] leading-[1.32] tracking-[-0.32px] text-black">
+        <p style={{ top: 275.56 - lift.title }} className="nm absolute left-[38px] w-[326px] text-center type-body text-black">
           a truly curious creative who brings products to life, one detail at a time.
         </p>
         </FadeUp>

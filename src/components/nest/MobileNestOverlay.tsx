@@ -26,7 +26,7 @@ const BACK_WIDTH = PAD + 12 + PAD;
 // Scrolls smaller than this don't count as a direction.
 const SCROLL_NOISE = 4;
 
-const label = "nm text-[16px] leading-normal tracking-[-0.32px] whitespace-nowrap";
+const label = "nm type-body whitespace-nowrap";
 
 // The section on screen: the last one whose top has passed a third of the
 // way down the window.

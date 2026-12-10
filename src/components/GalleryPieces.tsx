@@ -177,7 +177,7 @@ export default function GalleryPieces() {
 
       {CAPTIONS.map(({ left, top, width, title, medium }) => (
         <GalleryFrame
-          className="absolute flex h-[19px] items-center justify-between text-[16px] leading-normal text-black whitespace-nowrap"
+          className="absolute flex h-[19px] items-center justify-between type-body text-black whitespace-nowrap"
           key={`${top}-${left}`}
           style={{ left, top, width }}
         >

@@ -64,7 +64,7 @@ function BrandHovers() {
   return (
     <div className="relative h-[188px] w-[189px] shrink-0">
       <p
-        className="nm absolute left-[calc(50%-93.5px)] h-[27px] w-[188px] text-[16px] leading-[1.32] tracking-[-0.32px] text-black transition-all duration-300 ease-in-out"
+        className="nm absolute left-[calc(50%-93.5px)] h-[27px] w-[188px] type-body text-black transition-all duration-300 ease-in-out"
         style={{ top: hovered ? 208 : 178, opacity: hovered ? 1 : 0 }}
       >
         Click to see case studies!
@@ -104,10 +104,10 @@ function Line({ left, top }: { left: number; top: number }) {
 }
 
 const rowText = "nm-medium shrink-0 whitespace-pre";
-const lines = "flex w-[799px] shrink-0 flex-col items-start text-[20px] leading-[1.32] tracking-[-0.4px] text-black";
+const lines = "flex w-[799px] shrink-0 flex-col items-start type-subtitle text-black";
 // Each section's title sits a little high and its line a little low, so the
 // tops of the title, the line and the first row's text all line up.
-const title = "nm -mt-[12px] h-[63px] text-[48px] leading-[1.32] tracking-[-0.96px] text-black";
+const title = "nm -mt-[12px] h-[63px] type-title text-black";
 const LINE_TOP = 6;
 
 const EXPAND_EASE = "700ms cubic-bezier(0.65, 0, 0.35, 1)";
@@ -156,7 +156,7 @@ function ExpandableRow({
             down into it, on the same timing as the plus turning. */}
         <div className="min-h-0">
           <p
-            className="nm line-clamp-4 w-[568px] pt-[24px] text-[16px] leading-[1.32] tracking-[-0.32px]"
+            className="nm line-clamp-4 w-[568px] pt-[24px] type-body"
             style={{
               opacity: open ? 1 : 0,
               pointerEvents: open ? undefined : "none",
@@ -285,7 +285,7 @@ function FluxBadge() {
   return (
     <>
       <p
-        className="nm pointer-events-none absolute left-0 h-[27px] w-[188px] text-[16px] leading-[1.32] tracking-[-0.32px] text-black transition-all duration-300 ease-in-out"
+        className="nm pointer-events-none absolute left-0 h-[27px] w-[188px] type-body text-black transition-all duration-300 ease-in-out"
         style={{ top: hovered ? 103.5 : 73.5, opacity: hovered ? 1 : 0 }}
       >
         Check out my podcast!

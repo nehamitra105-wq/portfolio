@@ -1,5 +1,38 @@
 @import 'tailwindcss';
 
+/* The Figma file's text styles (all Neue Montreal Regular). Every piece of
+   copy on the site uses one of these; "auto" line height is "normal". */
+@utility type-title {
+  font-size: 48px;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+}
+@utility type-section {
+  font-size: 28px;
+  line-height: normal;
+  letter-spacing: -0.02em;
+}
+@utility type-label {
+  font-size: 24px;
+  line-height: normal;
+  letter-spacing: -0.02em;
+}
+@utility type-subtitle {
+  font-size: 20px;
+  line-height: normal;
+  letter-spacing: 0;
+}
+@utility type-body {
+  font-size: 16px;
+  line-height: normal;
+  letter-spacing: 0.02em;
+}
+@utility type-caption {
+  font-size: 12px;
+  line-height: normal;
+  letter-spacing: 0.02em;
+}
+
 @font-face {
   font-family: 'Inter:Regular';
   src: url('https://static.figma.com/font/Inter_1') format('woff2');

@@ -117,7 +117,7 @@ export default function SiteNav({
               <img alt="Home" className="block size-full max-w-none" src="/assets/shared/logo.svg" />
             </div>
           </button>
-          <nav className="nm flex items-center gap-[114px] text-center text-[16px] leading-[1.32] tracking-[-0.32px] text-black">
+          <nav className="nm flex items-center gap-[114px] text-center type-body text-black">
             {/* The current page is shown in brackets; hovering another item
                 brings its brackets in too. */}
             {ITEMS.map(({ id, label }) => {

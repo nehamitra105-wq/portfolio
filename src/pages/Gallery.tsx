@@ -768,7 +768,7 @@ export default function Gallery() {
       {SHOW_STATE_LABEL && (
         <p
           aria-live="polite"
-          className="state-label fixed top-[294px] z-30 h-[29px] w-[180px] -translate-x-1/2 text-center font-['Neue_Montreal:Regular',Arial,sans-serif] text-[24px] leading-normal font-normal"
+          className="state-label fixed top-[294px] z-30 h-[29px] w-[180px] -translate-x-1/2 text-center font-['Neue_Montreal:Regular',Arial,sans-serif] type-label font-normal"
         >
           [{stateLabel}]
         </p>

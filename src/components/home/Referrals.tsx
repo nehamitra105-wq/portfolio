@@ -46,10 +46,10 @@ const LOOP_SECONDS = 70;
 export function Card({ quote, name, role }: (typeof REFERRALS)[number]) {
   return (
     <div className="relative flex h-[368px] w-[307px] shrink-0 flex-col items-start justify-between border border-solid border-black bg-white p-[20px]">
-      <p className="nm w-[267px] text-[16px] leading-[1.32] tracking-[-0.32px] text-black">{quote}</p>
+      <p className="nm w-[267px] type-body text-black">{quote}</p>
       <div className="flex w-[267px] flex-col items-start leading-[1.32] text-black">
-        <p className="nm-medium h-[26px] w-full text-[20px] tracking-[-0.4px]">{name}</p>
-        <p className="nm h-[48px] w-full text-[18px] tracking-[-0.36px] whitespace-pre-wrap">{role}</p>
+        <p className="nm-medium h-[26px] w-full type-subtitle">{name}</p>
+        <p className="nm h-[48px] w-full type-body whitespace-pre-wrap">{role}</p>
       </div>
       <div className="absolute top-[253px] left-[-1px] h-0 w-[307px]">
         <div className="absolute inset-[-1px_0_0_0]">
@@ -66,8 +66,8 @@ export default function Referrals({ style }: { style: React.CSSProperties }) {
   return (
     <section className="absolute flex w-[1306px] flex-col items-start gap-[40px]" style={style}>
       <div className="nm flex items-end gap-[20px] text-black">
-        <p className="text-[32px] leading-[1.32] tracking-[-0.64px] whitespace-nowrap">Don’t take my word for it!</p>
-        <p className="flex h-[31px] items-center text-[16px] leading-[1.32] tracking-[-0.32px] whitespace-nowrap">( See what others have to say )</p>
+        <p className="type-section whitespace-nowrap">Don’t take my word for it!</p>
+        <p className="flex h-[31px] items-center type-body whitespace-nowrap">( See what others have to say )</p>
       </div>
       <div className="relative h-[368px] w-full overflow-clip">
         <div

@@ -81,11 +81,11 @@ const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 
 function ShelfDescription({ study, style }: { study: CaseStudy; style: CSSProperties }) {
   return (
     <div className="absolute flex w-[467px] flex-col items-start gap-[14px]" style={style}>
-      <p className="nm h-[26px] text-[20px] leading-[1.32] tracking-[-0.4px] text-black">{study.description}</p>
+      <p className="nm h-[26px] type-subtitle text-black">{study.description}</p>
       <div className="flex items-center gap-[20px]">
         {study.shelfTags.map((tag) => (
           <div className="flex items-center justify-center rounded-[40px] border border-solid border-black px-[12px] py-[6px]" key={tag}>
-            <p className="nm text-[16px] leading-[1.32] tracking-[-0.32px] whitespace-nowrap text-black">{tag}</p>
+            <p className="nm type-body whitespace-nowrap text-black">{tag}</p>
           </div>
         ))}
       </div>
@@ -358,7 +358,7 @@ export default function Home() {
                 <img alt="i'm neha!" className="block size-full max-w-none" src="/assets/home/title-big.svg" />
               </div>
             </div>
-            <p className="nm w-full text-center text-[28px] leading-[1.32] tracking-[-0.56px] text-black">
+            <p className="nm w-full text-center type-section text-black">
               a truly curious creative who brings products to life, one detail at a time.
             </p>
           </div>

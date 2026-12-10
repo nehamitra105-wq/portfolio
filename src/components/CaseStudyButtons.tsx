@@ -18,7 +18,7 @@ export function ViewCaseStudyButton({
       type="button"
     >
       <span
-        className={`nm text-[24px] leading-[1.32] tracking-[-0.48px] whitespace-nowrap text-black transition-colors duration-300 ${
+        className={`nm type-label whitespace-nowrap text-black transition-colors duration-300 ${
           locked ? "" : "group-hover:text-white"
         }`}
       >

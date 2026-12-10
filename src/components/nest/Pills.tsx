@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { scaledSize, type NestText } from "../../site/nestText";
+import { textStyle, type NestText } from "../../site/nestText";
 
 // Figma's "slow" curve, as elsewhere on the page.
 const SLOW = "cubic-bezier(0.22, 1, 0.36, 1)";
@@ -8,14 +8,11 @@ const SLOW = "cubic-bezier(0.22, 1, 0.36, 1)";
 export function TextItem({ item, top, style }: { item: NestText; top: number; style?: CSSProperties }) {
   return (
     <p
-      className={`nm absolute whitespace-pre text-black ${item.upper ? "uppercase" : ""}`}
+      className={`nm absolute whitespace-pre text-black ${textStyle(item.size)} ${item.upper ? "uppercase" : ""}`}
       style={{
         left: item.x,
         top,
         width: item.w,
-        fontSize: scaledSize(item.size),
-        lineHeight: item.lh ?? "normal",
-        letterSpacing: item.ls && (item.ls * scaledSize(item.size)) / item.size,
         opacity: item.opacity,
         textAlign: item.center ? "center" : undefined,
         ...style,
