@@ -119,6 +119,15 @@ body {
   overflow-x: clip;
 }
 
+/* The nest case study: the sticky section menu beside the content column.
+   The page sets the columns and padding to the Figma frame's proportions. */
+.nest-flow {
+  display: grid;
+}
+.nest-flow > .nest-wide {
+  grid-column: 1 / -1;
+}
+
 .frame-page {
   position: relative;
   width: 1506px;

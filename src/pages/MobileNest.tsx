@@ -44,6 +44,10 @@ function ScreenVideo({ src, style }: { src: string; style: React.CSSProperties }
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // Never any sound.
+    el.muted = true;
+    el.defaultMuted = true;
+    el.volume = 0;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) void el.play().catch(() => {});
       else el.pause();

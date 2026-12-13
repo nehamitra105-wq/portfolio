@@ -124,7 +124,7 @@ export function KeyScreenScroll({ style }: { style: CSSProperties }) {
 // each other, the group centred under the dial (x 628.3) so it stays centred
 // at the page's smaller text size.
 
-const SPEC_BULLETS = [
+export const SPEC_BULLETS = [
   { icon: "aspect-ratio", w: 17, h: 17, iconTop: 1, text: "1:1 aspect ratio" },
   { icon: "screen-diameter", w: 17, h: 16, iconTop: 1.5, text: "2.08 in (5.3 cm) screen diameter" },
   { icon: "resolution", w: 16, h: 16, iconTop: 3, iconLeft: 0.5, text: "480 x 480 px resolution (229 PPI)" },
@@ -195,11 +195,15 @@ const TRAIT_ROWS: TraitRow[] = [
   },
 ];
 
-// Variant "3" (chosen) holds 6s, dissolves to "1" (rows off to the sides,
-// hidden), then smart-animates to "2" (all traits) and back to "3".
+// Variant "3" (chosen) holds, dissolves to "1" (rows off to the sides,
+// hidden), then smart-animates to "2" (all traits) and back to "3". The
+// chosen traits stay fully black for 2s: on later loops that is after their
+// turn to black (it eases out, so they look black after about 0.75s of its
+// 1.25s); the first showing starts already black.
 type TraitPhase = "chosen" | "fading" | "away" | "all";
+const CHOSEN_HOLD_MS = 2000;
 const TRAIT_TIMELINE: [TraitPhase, number][] = [
-  ["chosen", 6000],
+  ["chosen", 750 + CHOSEN_HOLD_MS],
   ["fading", 1250],
   ["away", 100],
   ["all", 2083 + 100],
@@ -224,15 +228,20 @@ export function VisualTraits({
   border?: number;
 }) {
   const [phase, setPhase] = useState<TraitPhase>("chosen");
+  const [looped, setLooped] = useState(false);
   const [ref, inView] = useInView<HTMLDivElement>();
 
   // The loop starts with the block on screen, holding the chosen traits first.
   useEffect(() => {
     if (!inView) return;
     const index = TRAIT_TIMELINE.findIndex(([name]) => name === phase);
-    const timer = window.setTimeout(() => setPhase(TRAIT_TIMELINE[(index + 1) % TRAIT_TIMELINE.length][0]), TRAIT_TIMELINE[index][1]);
+    const duration = phase === "chosen" && !looped ? CHOSEN_HOLD_MS : TRAIT_TIMELINE[index][1];
+    const timer = window.setTimeout(() => {
+      setPhase(TRAIT_TIMELINE[(index + 1) % TRAIT_TIMELINE.length][0]);
+      setLooped(true);
+    }, duration);
     return () => window.clearTimeout(timer);
-  }, [phase, inView]);
+  }, [phase, inView, looped]);
 
   const rowTransition =
     phase === "fading" ? `opacity 1.25s ${SLOW}` : phase === "all" ? `opacity 2.083s ${SLOW}, translate 2.083s ${SLOW}` : "none";
@@ -592,28 +601,36 @@ function HoverItalic({ children, ease }: { children: ReactNode; ease: string }) 
   );
 }
 
-export function NextProject({ study, style }: { study: CaseStudy; style: CSSProperties }) {
+// "next proj": "Next Project" and a rule, the project's title and headline,
+// and its CD in a case. Flows in a row that wraps under the label when the
+// space is narrow; the text never shrinks.
+export function NextProject({ study }: { study: CaseStudy }) {
   const navigate = useNavigate();
   const ease = `1.25s ${SLOW}`;
 
   return (
     <button
       aria-label={`Next project: ${study.brief.title}`}
-      className="group absolute h-[288px] w-[1305.6px] text-left"
+      className="group nm flex w-full flex-wrap items-start justify-between gap-x-[40px] gap-y-[32px] text-left text-black"
       data-cursor={study.caseStudyPath ? undefined : "progress"}
       onClick={() => study.caseStudyPath && navigate(study.caseStudyPath)}
-      style={style}
       type="button"
     >
-      <p className="nm absolute top-0 left-0 w-[126px] type-label whitespace-nowrap text-black">
-        <HoverItalic ease={ease}>Next Project</HoverItalic>
-      </p>
-      <span className="absolute top-[7.5px] left-[150px] h-px w-[88px] bg-black" />
-      <p className="nm absolute top-0 left-[262px] h-[30.8px] w-[560px] type-label text-black">
-        <HoverItalic ease={ease}>{study.brief.title}</HoverItalic>
-      </p>
-      <p className="nm absolute top-[38.8px] left-[262px] w-[560px] type-title text-black">{study.brief.headline}</p>
-      <div className="absolute top-0 left-[982px] h-[287.9px] w-[323.6px]">
+      <div className="flex min-w-[min(100%,360px)] flex-1 flex-wrap gap-x-[24px] gap-y-[16px]">
+        <div className="flex h-[31px] w-[238px] shrink-0 items-center gap-[24px]">
+          <p className="type-label whitespace-nowrap">
+            <HoverItalic ease={ease}>Next Project</HoverItalic>
+          </p>
+          <span className="h-px w-[88px] bg-black" />
+        </div>
+        <div className="flex max-w-[560px] min-w-0 flex-1 basis-[300px] flex-col gap-[8px]">
+          <p className="type-label">
+            <HoverItalic ease={ease}>{study.brief.title}</HoverItalic>
+          </p>
+          <p className="type-title">{study.brief.headline}</p>
+        </div>
+      </div>
+      <div className="relative h-[287.9px] w-[323.6px] shrink-0">
         <img alt="" className="absolute inset-0 block size-full max-w-none" draggable={false} src="/assets/home/shelf-case.png" />
         <Disc
           className="absolute top-[10.4px] left-[35.8px] size-[265.9px] group-hover:left-[-58px] group-hover:-rotate-90"
@@ -651,6 +668,10 @@ export function CroppedVideo({ video, top }: { video: FinalVideo; top: number })
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // Never any sound.
+    el.muted = true;
+    el.defaultMuted = true;
+    el.volume = 0;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) void el.play().catch(() => {});
       else el.pause();
@@ -660,6 +681,8 @@ export function CroppedVideo({ video, top }: { video: FinalVideo; top: number })
   }, []);
 
   return (
+    // Brightened a touch so the clips' near-white backdrop (250 grey in some)
+    // matches the page instead of showing as a box.
     <div className="absolute overflow-hidden" style={{ left, top: top + clipTop - y, width, height, borderRadius: radius }}>
       <video
         className="absolute block max-w-none object-fill"
@@ -669,7 +692,7 @@ export function CroppedVideo({ video, top }: { video: FinalVideo; top: number })
         preload="metadata"
         ref={ref}
         src={video.src}
-        style={{ left: x - left - cx * videoWidth, top: y - clipTop - cy * videoHeight, width: videoWidth, height: videoHeight }}
+        style={{ left: x - left - cx * videoWidth, top: y - clipTop - cy * videoHeight, width: videoWidth, height: videoHeight, filter: "brightness(1.025)" }}
       />
     </div>
   );

@@ -22,6 +22,10 @@ function LoopingVideo({ name, bleed, style }: { name: string; bleed: number; sty
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
+    // Never any sound.
+    video.muted = true;
+    video.defaultMuted = true;
+    video.volume = 0;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) video.play().catch(() => {});
       else video.pause();

@@ -293,7 +293,12 @@ function Thermostat({ side, dials, sideClass }: { side: "A" | "B"; dials: Tracks
             {side === "A" ? <DialA /> : <DialB />}
           </Anim>
         </div>
-        <div className={`absolute size-[467.6px] top-[-55.3px] ${side === "A" ? "-translate-x-1/2 left-1/2" : "left-[-56px]"}`}>
+        {/* The frame gets its own layer so the browser always paints it over
+            the animated screen beneath it (without this it can drop it). */}
+        <div
+          className={`absolute size-[467.6px] top-[-55.3px] ${side === "A" ? "-translate-x-1/2 left-1/2" : "left-[-56px]"}`}
+          style={{ willChange: "transform", zIndex: 1 }}
+        >
           <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={src("overlay.png")} />
         </div>
       </div>

@@ -14,7 +14,10 @@ function VideoPiece({ name, className = "inset-0 size-full" }: { name: string; c
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
+    // Never any sound.
     video.muted = true;
+    video.defaultMuted = true;
+    video.volume = 0;
     let onScreen = false;
     const play = () => {
       if (onScreen) video.play().catch(() => {});
