@@ -1,4 +1,5 @@
 import type { NavigateFunction } from "react-router-dom";
+import { stopSmoothScroll } from "./smoothWheel";
 
 export type Section = "top" | "shelves" | "about" | "contact";
 
@@ -14,6 +15,7 @@ const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 
 let scrollFrame = 0;
 
 export function scrollToY(top: number) {
+  stopSmoothScroll();
   cancelAnimationFrame(scrollFrame);
   const from = window.scrollY;
   const to = Math.max(0, Math.min(top, document.documentElement.scrollHeight - window.innerHeight));

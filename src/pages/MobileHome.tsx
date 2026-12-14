@@ -6,6 +6,7 @@ import { Card, REFERRALS } from "../components/home/Referrals";
 import { BRAND_LINKS, BrandRecord, type Brand } from "../components/home/WorkSections";
 import { CASE_STUDIES, type CaseStudy } from "../site/caseStudies";
 import { EMAIL, LINKEDIN_URL, RESUME_URL, scrollToElement } from "../site/navigation";
+import { claimWheel } from "../site/smoothWheel";
 
 // "mobile" (2174:9422): the home page at 402 wide, scaled to the phone's width.
 const WIDTH = 402;
@@ -766,6 +767,7 @@ function useCaseStates(zoom: number) {
       if (fresh) wheelUsed = false;
       if (!busy.current && !wheelUsed && (!inStage() || leaving(down))) return;
       event.preventDefault();
+      claimWheel(event);
       // A wheel gesture made while a state is still playing is spent on nothing.
       if (busy.current) {
         wheelUsed = true;

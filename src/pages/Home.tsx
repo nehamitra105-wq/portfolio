@@ -10,6 +10,7 @@ import Reveal from "../components/Reveal";
 import { EducationBlock, InvolvementBlock, WorkBlock } from "../components/home/WorkSections";
 import { CASE_STUDIES, caseStudyBySlug, type CaseStudy } from "../site/caseStudies";
 import { useFrameZoom } from "../site/frameZoom";
+import { claimWheel } from "../site/smoothWheel";
 
 // All positions are from the "portfolio tame" frame (1506 x 7269).
 // The hero (wrong names, title, tagline, CD) scales with the window height so
@@ -164,13 +165,16 @@ export default function Home() {
     const request = (down: boolean, event: Event) => {
       if (landingRef.current?.drive) {
         event.preventDefault();
+        claimWheel(event);
         return;
       }
       if (down && landedRef.current === 0) {
         event.preventDefault();
+        claimWheel(event);
         start(1, true);
       } else if (!down && landedRef.current === 1 && window.scrollY <= landingPx * 1.25) {
         event.preventDefault();
+        claimWheel(event);
         start(0, true);
       }
     };
