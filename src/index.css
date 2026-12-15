@@ -84,6 +84,14 @@
   font-weight: 500;
 }
 
+/* The bold labels in the reforma journey map. */
+@font-face {
+  font-family: 'Rethink Sans';
+  src: url('/font/rethinksans-bold.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+}
+
 html {
   background: #fff;
 }
@@ -191,6 +199,40 @@ body {
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(40px); }
   to { opacity: 1; transform: none; }
+}
+
+/* The iteration comments: a bubble grows out of the arrow's tip (Figma's
+   cursor chat), then its words fade in. */
+@keyframes cursor-chat-open {
+  from { opacity: 0; transform: translate(-16px, -20px) scale(0.05); }
+  to { opacity: 1; transform: none; }
+}
+.cursor-chat-open {
+  transform-origin: 0 0;
+  animation: cursor-chat-open 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes cursor-chat-words {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.cursor-chat-words {
+  animation: cursor-chat-words 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.cursor-chat-words.opacity-50 {
+  animation-name: cursor-chat-words-half;
+}
+@keyframes cursor-chat-words-half {
+  from { opacity: 0; }
+  to { opacity: 0.5; }
+}
+
+/* The journey map's words when another step is picked: in from the left. */
+@keyframes journey-swap {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: none; }
+}
+.journey-swap {
+  animation: journey-swap 800ms cubic-bezier(0.45, 0, 0.15, 1) 150ms both;
 }
 
 .fade-up {

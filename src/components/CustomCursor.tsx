@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { ARROW_CORE } from "./reforma/IterationComments";
 
-type CursorState = "normal" | "play" | "progress" | "email";
+type CursorState = "normal" | "play" | "progress" | "email" | "hidden";
 
 // Normal is a 32px dot; play and email are 40px circles with an icon, and
 // "in progress" (2171:6173) is a fully rounded 216 x 40 pill with a lock and a note.
@@ -9,11 +10,15 @@ const BOX: Record<CursorState, { width: number; height: number; radius: number }
   play: { width: 40, height: 40, radius: 20 },
   progress: { width: 216.4, height: 40, radius: 20 },
   email: { width: 40, height: 40, radius: 20 },
+  // Somewhere that draws its own cursor (the reforma iteration screens): the
+  // circle shrinks into the comment arrow's body as the arrow grows out of it.
+  hidden: { width: 6, height: 6, radius: 3 },
 };
 const SAMPLE_EVERY_MS = 80;
 
 // The site's own cursor (the "cursor states" component). Any element can ask
-// for a different state with data-cursor="play", "progress" or "email". It's a
+// for a different state with data-cursor="play", "progress" or "email", or
+// data-cursor="hidden" where it draws its own. It's a
 // white circle blended by difference, so it inverts whatever is under it like
 // a mask; the icons are cut out of it in black, showing the colours as they are.
 export default function CustomCursor() {
@@ -71,6 +76,14 @@ export default function CustomCursor() {
   }, []);
 
   const { width, height, radius } = BOX[state];
+  // Centred on the pointer, except when turning into the comment arrow.
+  const centre = state === "hidden" ? ARROW_CORE : { x: 0, y: 0 };
+  // Morphing into or out of the arrow runs on the slow 600ms curve.
+  const last = useRef(state);
+  const morph = state === "hidden" || last.current === "hidden";
+  useEffect(() => {
+    last.current = state;
+  }, [state]);
 
   return (
     <div aria-hidden className="pointer-events-none fixed top-0 left-0 z-[1000] mix-blend-difference" ref={ref}>
@@ -79,11 +92,17 @@ export default function CustomCursor() {
         style={{
           width,
           height,
-          margin: `${-height / 2}px ${-width / 2}px`,
+          margin: `${centre.y - height / 2}px 0 0 ${centre.x - width / 2}px`,
+          ...(morph && {
+            transitionDuration: "600ms, 600ms, 600ms, 600ms, 300ms",
+            transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+            // Going in, it stays visible while it shrinks into the arrow.
+            transitionDelay: state === "hidden" ? "0ms, 0ms, 0ms, 0ms, 200ms" : "0ms",
+          }),
           borderRadius: radius,
           backgroundColor: "#fff",
           color: "#000",
-          opacity: visible ? 1 : 0,
+          opacity: visible && state !== "hidden" ? 1 : 0,
         }}
       >
         {state === "play" && (

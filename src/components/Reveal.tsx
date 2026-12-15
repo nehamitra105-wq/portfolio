@@ -19,6 +19,11 @@ export default function Reveal({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(onLoad);
+  // Once faded in, the animation comes off. Left on (its fill holds the end
+  // state), Chrome keeps the whole block as a fixed-size layer, and anything
+  // drawn past its edges, like a persona card dragged out of its box, is
+  // never erased there, leaving stale strips behind.
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
     if (onLoad || !ref.current) return;
@@ -39,7 +44,11 @@ export default function Reveal({
 
   return (
     <div
-      className={`${className} ${visible ? "fade-up" : "opacity-0"}`}
+      className={`${className} ${done ? "" : visible ? "fade-up" : "opacity-0"}`}
+      onAnimationEnd={(event) => {
+        // Only its own fade, not animations inside it bubbling up.
+        if (event.target === ref.current && event.animationName === "fade-up") setDone(true);
+      }}
       ref={ref}
       style={{ ...style, ["--fade-delay" as string]: `${delay}ms`, ["--fade-duration" as string]: `${duration}ms` }}
     >

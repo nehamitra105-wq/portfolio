@@ -3,13 +3,13 @@ import { useNavigate } from "react-router-dom";
 
 export type Brand = "adobe" | "kohler" | "finra" | "reforma";
 
-// Where each brand icon goes. Reforma's case study isn't ready yet, so it
-// shows the "Case study in progress!" cursor instead.
+// Where each brand icon goes. Reforma's record opens its case study, with
+// the play cursor like the shelf CDs.
 export const BRAND_LINKS: Record<Brand, string | null> = {
   adobe: "/work/adobe",
   kohler: "/work/kohler",
   finra: "/work/finra",
-  reforma: null,
+  reforma: "/reforma",
 };
 
 const RECORD_POSITIONS: Record<Brand, { left: number; top: number }> = {
@@ -75,7 +75,7 @@ function BrandHovers() {
           className="absolute size-[83.456px] transition-transform duration-300 ease-in-out"
           key={brand}
           onBlur={() => setHovered(null)}
-          data-cursor={BRAND_LINKS[brand] ? undefined : "progress"}
+          data-cursor={brand === "reforma" ? "play" : BRAND_LINKS[brand] ? undefined : "progress"}
           onClick={() => {
             const link = BRAND_LINKS[brand];
             if (link) navigate(link);

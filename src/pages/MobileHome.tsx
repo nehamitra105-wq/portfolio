@@ -72,7 +72,7 @@ const STACK: Record<string, [number, number, number]> = {
   milune: [-295.4, 120.7, -30],
 };
 // Round the fan: swiping left brings the next one in from the right.
-const ORDER = ["nest", "ribbon", "milune", "reforma"].map((slug) => CASE_STUDIES.find((study) => study.slug === slug)!);
+const ORDER = ["nest", "reforma", "ribbon", "milune"].map((slug) => CASE_STUDIES.find((study) => study.slug === slug)!);
 const SLOW = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 

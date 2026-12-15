@@ -8,6 +8,7 @@ import Job from "./pages/Job";
 import MobileHome from "./pages/MobileHome";
 import MobileNest from "./pages/MobileNest";
 import Nest from "./pages/Nest";
+import Reforma from "./pages/Reforma";
 import { caseStudyBySlug } from "./site/caseStudies";
 import { FrameZoom } from "./site/frameZoom";
 import { useIsMobile } from "./site/useIsMobile";
@@ -40,6 +41,7 @@ export default function App() {
         <Route element={<BriefRedirect />} path="/brief/:slug" />
         <Route element={<Job />} path="/work/:brand" />
         <Route element={<NestRoute />} path="/nest" />
+        <Route element={<Reforma />} path="/reforma" />
         <Route element={<Navigate replace to="/" />} path="*" />
       </Routes>
       <PageLoader />

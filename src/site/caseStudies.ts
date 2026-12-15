@@ -24,8 +24,8 @@ export type CaseStudy = {
     title: string;
     headline: string;
   };
-  // Only nest has a case study page so far; the others show the "Case study
-  // in progress!" cursor.
+  // Nest and reforma have case study pages so far; the others show the "Case
+  // study in progress!" cursor.
   caseStudyPath?: string;
 };
 
@@ -70,6 +70,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       title: "Reforma AI",
       headline: "Designing a mobile app for AI form tracking technology",
     },
+    caseStudyPath: "/reforma",
   },
 ];
 

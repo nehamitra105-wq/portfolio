@@ -52,9 +52,9 @@ export default function PageLoader() {
   const [run, setRun] = useState(0);
   // The loader's own CD (preloaded from index.html): the graphic waits for it
   // so it never shows half drawn either.
-  // The nest case study's loader turns the nest disc instead.
-  const nest = pathname === "/nest";
-  const cdSrc = nest ? `${L}/disc-nest.webp` : `${L}/cd-glare.png`;
+  // A case study's loader turns that case study's own disc instead.
+  const caseDisc = pathname === "/nest" ? "nest" : pathname === "/reforma" ? "reforma" : null;
+  const cdSrc = caseDisc ? `${L}/disc-${caseDisc}.webp` : `${L}/cd-glare.png`;
   const [readyCd, setReadyCd] = useState("");
   const cdReady = readyCd === cdSrc;
   const [slow, setSlow] = useState(false);
@@ -145,13 +145,13 @@ export default function PageLoader() {
         className="relative size-[230px] transition-opacity duration-300"
         style={{ zoom: graphicZoom, opacity: showGraphic && cdReady ? 1 : 0 }}
       >
-        {/* Opening the nest case study, its own disc (from the brief) turns. */}
+        {/* Opening a case study, its own disc (from the shelf) turns. */}
         <img
           alt=""
           className={`absolute max-w-none animate-[spin_12s_linear_infinite] object-cover ${
-            nest ? "top-[10.5px] left-[10.5px] size-[209px]" : "top-[10px] left-[9px] h-[209px] w-[212px]"
+            caseDisc ? "top-[10.5px] left-[10.5px] size-[209px]" : "top-[10px] left-[9px] h-[209px] w-[212px]"
           }`}
-          key={nest ? "nest" : "cd"}
+          key={caseDisc ?? "cd"}
           onLoad={(event) => event.currentTarget.decode().then(() => setReadyCd(cdSrc), () => setReadyCd(cdSrc))}
           ref={(img) => {
             if (img?.complete && img.naturalWidth) setReadyCd(cdSrc);

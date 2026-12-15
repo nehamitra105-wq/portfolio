@@ -51,13 +51,13 @@ const HERO_LANDING_MS = 1400;
 // The first shelf's other CDs keep the shelf's gap from the hero CD's case
 // as it lands (or grows back), so they move with it and never overlap it.
 // They fade with that same movement, gone before they'd reach the frame's
-// right edge (the Ribbon case ends at 834 + 467).
+// right edge (the second case ends at 834 + 467).
 const SHELF_ROOM = 1506 - (834 + 467);
 const SCROLL_KEYS = new Set(["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End"]);
 
 const SHELF_ROWS = [
-  { top: 1446, studies: [{ slug: "nest", left: 209 }, { slug: "ribbon", left: 834 }], descTop: 1983, descLefts: [209, 843] },
-  { top: 2250, studies: [{ slug: "milune", left: 209 }, { slug: "reforma", left: 843 }], descTop: 2787, descLefts: [209, 844] },
+  { top: 1446, studies: [{ slug: "nest", left: 209 }, { slug: "reforma", left: 834 }], descTop: 1983, descLefts: [209, 843] },
+  { top: 2250, studies: [{ slug: "ribbon", left: 209 }, { slug: "milune", left: 843 }], descTop: 2787, descLefts: [209, 844] },
 ] as const;
 
 // Each shelf: top shadow, the white shelf, and the bottom shadow (the same
