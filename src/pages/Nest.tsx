@@ -263,7 +263,7 @@ function Takeaways() {
 // "nest case study": a banner, then the case study in a column
 // beside the sticky section menu, then the next project and the footer.
 export default function Nest() {
-  const next = caseStudyBySlug("ribbon")!;
+  const next = caseStudyBySlug("reforma")!;
   const [mainRef, mainWidth] = useWidth<HTMLElement>();
   // 100px of every 1506 of the window's width (inside the scrollbar).
   const [pageWidth, setPageWidth] = useState(() => document.documentElement.clientWidth);

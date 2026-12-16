@@ -60,13 +60,15 @@ function ScreenVideo({ src, style }: { src: string; style: React.CSSProperties }
 
 // "ribbon cd cas" (149 x 132.5): the next project's CD sits down in its case,
 // then rises out of it (after delay, smart animate 1.25s slow) once it's on
-// screen. Stepped frame by frame, like the fade-ups, for iPhone Safari.
-const RIBBON = CASE_STUDIES.find((study) => study.slug === "ribbon")!;
+// screen. Stepped frame by frame, like the fade-ups, for iPhone Safari. The
+// next project is Reforma (the layout image still has Ribbon's words, so
+// NextProjectText covers them with Reforma's).
+const NEXT = CASE_STUDIES.find((study) => study.slug === "reforma")!;
 const CD_DOWN = 4.8;
 const CD_UP = -31;
 const slowCurve = (t: number) => 1 - (1 - t) ** 4;
 
-function RibbonCd({ left, top }: { left: number; top: number }) {
+function NextCd({ left, top }: { left: number; top: number }) {
   const box = useRef<HTMLDivElement>(null);
   const disc = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -97,8 +99,27 @@ function RibbonCd({ left, top }: { left: number; top: number }) {
   return (
     <div className="absolute h-[132.5px] w-[149px]" ref={box} style={{ left, top }}>
       <img alt="" className="absolute inset-0 block size-full max-w-none" draggable={false} src="/assets/home/shelf-case.png" />
-      <Disc className="absolute left-[16.5px] size-[123.5px]" disc={RIBBON.shelfDisc} ref={disc} style={{ top: CD_DOWN }} />
+      <Disc className="absolute left-[16.5px] size-[123.5px]" disc={NEXT.shelfDisc} ref={disc} style={{ top: CD_DOWN }} />
     </div>
+  );
+}
+
+// "[ Next Project ]", the title and the headline, at the mobile frame's
+// places and text styles, on a white patch over the layout image's words.
+function NextProjectText({ top }: { top: number }) {
+  return (
+    <>
+      <span className="absolute bg-white" style={{ left: 16, top: top - 6, width: 200, height: 150 }} />
+      <p className="nm absolute text-[10px] leading-normal text-black/50" style={{ left: 24, top }}>
+        [ Next Project ]
+      </p>
+      <p className="nm absolute text-[12px] leading-normal text-black" style={{ left: 24, top: top + 36 }}>
+        {NEXT.brief.title}
+      </p>
+      <p className="nm absolute text-[20px] leading-[1.32] tracking-[-0.02em] text-black" style={{ left: 24, top: top + 55.4, width: 181 }}>
+        {NEXT.brief.headline}
+      </p>
+    </>
   );
 }
 
@@ -259,7 +280,16 @@ export default function MobileNest() {
 
         {/* next project */}
         <FadeUp>
-          <RibbonCd left={229} top={11738.4} />
+          <NextProjectText top={11738.2} />
+          <NextCd left={229} top={11738.4} />
+          {/* The whole block opens the next case study (on top, so taps on the text and CD count). */}
+          <button
+            aria-label={`Next project: ${NEXT.brief.title}`}
+            className="absolute left-0 w-full"
+            onClick={() => navigate(NEXT.caseStudyPath!)}
+            style={{ top: 11730, height: 160 }}
+            type="button"
+          />
         </FadeUp>
 
         <FadeUp>
